@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Polygamy Relationships</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 3em;
+            margin-bottom: 30px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: pulse 2s infinite alternate;
+        }
+
+        @keyframes pulse {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+
+        .section {
+            margin-bottom: 50px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .section:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .clickable {
+            cursor: pointer;
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 10px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clickable:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .clickable::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .clickable:hover::before {
+            left: 100%;
+        }
+
+        .image-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .image-item {
+            margin: 15px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .image-item img {
+            width: 200px;
+            height: 150px;
+            object-fit: cover;
+            transition: all 0.3s ease;
+        }
+
+        .image-item:hover img {
+            filter: hue-rotate(180deg) saturate(2);
+            transform: scale(1.1);
+        }
+
+        .image-item::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.3) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .image-item:hover::after {
+            opacity: 1;
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+            to { box-shadow: 0 0 30px rgba(255, 255, 255, 0.8), 0 0 60px rgba(255, 255, 255, 0.6); }
+        }
+
+        .voice-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.7);
+            color: #00ff00;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            display: none;
+            z-index: 1000;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="voice-indicator">AI Voice Playing...</div>
+
+    <div class="container">
+        <h1>🌟 POLYGAMY RELATIONSHIPS 🌟</h1>
+
+        <div class="section">
+            <h2 class="clickable" onclick="playVoice('polygamy-intro')">Polygamy</h2>
+            <p class="clickable" onclick="playVoice('polygamy-desc')">
+                Ang polygamy ay isang uri ng relasyon kung saan maaaring magkaroon ng maraming kasama.
+                Hindi ito monogamous na relasyon kundi mayroong maraming partners.
+            </p>
+            
+            <div class="image-container">
+                <div class="image-item" onclick="playVoice('polygamy-positive')">
+                    <img src="https://picsum.photos/seed/polygamy1/200/150.jpg" alt="Polygamy Family">
+                </div>
+                <div class="image-item" onclick="playVoice('polygamy-negative')">
+                    <img src="https://picsum.photos/seed/polygamy2/200/150.jpg" alt="Polygamy Challenges">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="clickable" onclick="playVoice('concubinage-vs-adultery')">Concubinage vs Adultery</h2>
+            <p class="clickable" onclick="playVoice('concubinage-explained')">
+                Ang concubinage ay legal na pagkakaroon ng ilang mga partner habang ang adultery ay ilegal at nakakasakit.
+            </p>
+            
+            <div class="image-container">
+                <div class="image-item" onclick="playVoice('concubinage-green')">
+                    <img src="https://picsum.photos/seed/concubine1/200/150.jpg" alt="Concubinage Benefits">
+                </div>
+                <div class="image-item" onclick="playVoice('adultery-red')">
+                    <img src="https://picsum.photos/seed/adultery1/200/150.jpg" alt="Adultery Consequences">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="clickable" onclick="playVoice('green-flags')">Green Flags (Mga Tamang Tao)</h2>
+            <p class="clickable" onclick="playVoice('green-flag-examples')">
+                Mga green flags sa polygamy relationship:
+            </p>
+            <ul class="clickable" onclick="playVoice('green-flag-list')">
+                <li>Mga taong nagpapahintulot ng kalayaan</li>
+                <li>Mga taong mapagmahal at mapag-alaga</li>
+                <li>Mga taong hindi mapanghusga</li>
+                <li>Mga taong may malinis na intentyon</li>
+            </ul>
+            
+            <div class="image-container">
+                <div class="image-item" onclick="playVoice('green-flag-image1')">
+                    <img src="https://picsum.photos/seed/greenflag1/200/150.jpg" alt="Green Flag 1">
+                </div>
+                <div class="image-item" onclick="playVoice('green-flag-image2')">
+                    <img src="https://picsum.photos/seed/greenflag2/200/150.jpg" alt="Green Flag 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="clickable" onclick="playVoice('red-flags')">Red Flags (Mga Maling Tao)</h2>
+            <p class="clickable" onclick="playVoice('red-flag-examples')">
+                Mga red flags sa polygamy relationship:
+            </p>
+            <ul class="clickable" onclick="playVoice('red-flag-list')">
+                <li>Mga taong mapanghusga at mapang-apiit</li>
+                <li>Mga taong may masamang intentyon</li>
+                <li>Mga taong hindi tapat</li>
+                <li>Mga taong nag-aaway sa iba pang partners</li>
+            </ul>
+            
+            <div class="image-container">
+                <div class="image-item" onclick="playVoice('red-flag-image1')">
+                    <img src="https://picsum.photos/seed/redflag1/200/150.jpg" alt="Red Flag 1">
+                </div>
+                <div class="image-item" onclick="playVoice('red-flag-image2')">
+                    <img src="https://picsum.photos/seed/redflag2/200/150.jpg" alt="Red Flag 2">
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="clickable" onclick="playVoice('personal-story')">Personal Story</h2>
+            <p class="clickable" onclick="playVoice('ex-monogamy')">
+                Gusto ko na talaga ang polygamy! 10 taon na akong naging tanga dahil sa monogamy at bigamy.
+                May dalawang exes na katangahan yun! Ngayon age 30, gusto ko na 100 jowas.
+                Sa edad 40, 1000 na siguro. Age 50, 10,000 jowas. At sa edad 60, 1 milyon kaagad!
+            </p>
+            <p class="clickable" onclick="playVoice('thyroid-issue')">
+                Nawalan ako ng thyroid cancer kaya may hypothyroidism ako ngayon. Salamat sa Diyos walang hyperthyroidism kasi kung hindi, baka mas lalong lumala.
+                Move on na kami sa mga exes na monogamous at bigamous. Total thyroidectomy na lang focus ako sa polygamy era!
+            </p>
+        </div>
+    </div>
+
+    <footer>
+        <p>Gawin natin tangang ni Poligami sina Ex Mono at Biga!</p>
+    </footer>
+
+    <script>
+        // Simulated AI Voice Function
+        function playVoice(textId) {
+            const indicator = document.querySelector('.voice-indicator');
+            indicator.style.display = 'block';
+            
+            // In a real implementation, you would integrate with an AI voice service
+            console.log(`Playing AI voice for: ${textId}`);
+            
+            // Simulate voice playing
+            setTimeout(() => {
+                indicator.style.display = 'none';
+            }, 3000);
+        }
+
+        // Add click event listeners to all clickable elements
+        document.addEventListener('DOMContentLoaded', () => {
+            const clickableElements = document.querySelectorAll('.clickable');
+            clickableElements.forEach(element => {
+                element.addEventListener('click', () => {
+                    // Get the text content of the clicked element
+                    const textContent = element.textContent.trim();
+                    
+                    // Play corresponding voice based on content
+                    if (textContent.includes('Polygamy')) {
+                        playVoice('polygamy-intro');
+                    } else if (textContent.includes('Concubinage')) {
+                        playVoice('concubinage-vs-adultery');
+                    } else if (textContent.includes('Green Flags')) {
+                        playVoice('green-flags');
+                    } else if (textContent.includes('Red Flags')) {
+                        playVoice('red-flags');
+                    } else if (textContent.includes('Personal Story')) {
+                        playVoice('personal-story');
+                    } else {
+                        playVoice(textContent.toLowerCase().replace(/\s+/g, '-'));
+                    }
+                });
+            });
+
+            // Add click event listeners to image items
+            const imageItems = document.querySelectorAll('.image-item');
+            imageItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    const altText = item.querySelector('img').alt;
+                    playVoice(altText.toLowerCase().replace(/\s+/g, '-'));
+                });
+            });
+        });
+    </script>
+</body>
+</html>
